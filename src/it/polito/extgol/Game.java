@@ -296,6 +296,9 @@ public class Game {
      */
     public void setMoods(CellMood mood, List<Coord> coordinates) {
         // TODO: implement moods assignment for specified coordinates
+        for(Coord c : coordinates){
+            this.getBoard().getTile(c).getCell().setMood(mood);
+        }
     }
 
     /**
