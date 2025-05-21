@@ -112,7 +112,23 @@ public class ExtendedGameOfLife {
      */
     public Game run(Game game, int steps, Map<Integer, EventType> eventMap) {
         // TODO: implement for R3
-        return null;
+        Generation current = game.getStart();
+        for(int i = 0; i < steps; i++){
+            //devo controllare gli step a cui devo applicare eventi
+            if(eventMap.containsKey(i)){
+                for(Tile tile : game.getBoard().getTiles()){
+                    //applico l'evento a ogni cella
+                    Cell c = tile.getCell();
+
+                    game.unrollEvent(eventMap.get(i), c);
+                }
+            }
+
+            Generation next = evolve(current);
+            current = next;
+            game.addGeneration(next);
+        }
+        return game;
     }
 
     /**
