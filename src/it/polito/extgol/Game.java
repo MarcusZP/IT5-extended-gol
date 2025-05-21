@@ -242,6 +242,38 @@ public class Game {
      */
     public void unrollEvent(EventType event, Cell cell) {
         // TODO: implement event application logic
+        switch (event) {
+            case CATACLYSM -> //tutte le Tile azzerano i lifePoints delle cellule che contengono
+                cell.setLifePoints(0);
+            case FAMINE -> //tutte le Tile assorbono esattamente 1 lifePoint dalla cellula
+                cell.setLifePoints(cell.getLifePoints()-1);
+            case BLOOM -> //le Tile donano esattamente 2 lifePoints alla cellula
+                cell.setLifePoints(cell.getLifePoints()+2);
+            case BLOOD_MOON -> {
+                //ogni VAMPIRE assorbe 1 lifePoint da ogni vicino NAIVE o HEALER e li trasforma in VAMPIRE
+                if(cell.getMood() == CellMood.VAMPIRE){
+                    for(Tile t : cell.getNeighbors()){
+                        Cell c = t.getCell();
+
+                        if(c.getMood() == CellMood.HEALER || c.getMood() == CellMood.NAIVE){
+                            c.setLifePoints(c.getLifePoints()-1);
+                            cell.setLifePoints(cell.getLifePoints()+1);
+
+                            c.setMood(CellMood.VAMPIRE);
+                        }
+                    }
+                }
+            }
+            case SANCTUARY -> {
+                //tutte le Tile donano 1 lifePoint agli HEALER, e trasformano i VAMPIRE in NAIVE
+                if(cell.getMood() == CellMood.HEALER){
+                    cell.setLifePoints(cell.getLifePoints()+1);
+                } else if(cell.getMood() == CellMood.VAMPIRE){
+                    cell.setMood(CellMood.NAIVE);
+                }
+            }
+            default -> throw new AssertionError();
+        }
     }
 
     /**
