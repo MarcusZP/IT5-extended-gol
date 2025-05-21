@@ -23,7 +23,7 @@ import jakarta.persistence.Transient;
  * Holds coordinate position, occupying Cell, and link back to its Board.
  */
 @Entity
-public class Tile {
+public class Tile implements Interactable {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -63,6 +63,14 @@ public class Tile {
     /** Neighboring tiles for interactions. Not persisted. */
     @Transient
     private Set<Tile> neighbors = new HashSet<Tile>();
+
+    /**
+     * Life point modifier for this tile.
+     * Applied at the start of each generation.
+     */
+
+    @Column(name = "life_point_modifier", nullable = false)
+    private int lifePointModifier = 0;
 
     /**
      * Default constructor required by JPA.
@@ -194,7 +202,24 @@ public class Tile {
      */
     public Integer getLifePointModifier() {
         // TODO Auto-generated method stub
-        return 0;
+
+        if (this.lifePointModifier == 0) {
+            return 0;
+        }
+        return lifePointModifier;
+    }
+
+    public void SetLifePointModifier(int lifePointModifier) {
+        this.lifePointModifier = lifePointModifier;
+    }
+
+    @Override
+    public void interact(Cell other) {
+        // TODO Auto-generated method stub
+        if (other != null) {
+            int modified = cell.getLifePoints() + this.lifePointModifier ;
+            cell.setLifePoints(modified);
+        }
     }
 
 }
