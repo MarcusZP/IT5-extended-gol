@@ -306,7 +306,14 @@ public class Generation {
      */
     public Map<Cell, Integer> getEnergyStates() {
         // TODO: create energy states getter
-        return null;
+        Map<Cell, Integer> lifePointsOfAllCells = new HashMap<>();
+        for(Tile tile : this.getBoard().getTiles()){
+            Cell c = tile.getCell();
+            Integer lifePoints = c.getLifePoints();
+
+            lifePointsOfAllCells.put(c, lifePoints);
+        }
+        return lifePointsOfAllCells;
     }
 
     /**
