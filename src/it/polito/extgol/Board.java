@@ -290,7 +290,20 @@ public class Board {
      * @return the Cell with maximum lifePoints, or null if no cells are alive
      */
     public Cell getHighestEnergyCell(Generation gen) {
-        return null;
+        if (gen == null) 
+            return null;
+
+        return getCellSet().stream()
+                           .filter(Cell::isAlive)
+                           .max((c1, c2) -> {
+                               Integer cmp = Integer.compare(c1.getLifePoints(), c2.getLifePoints());
+                               if (cmp != 0) {
+                                   return cmp;
+                               }
+                               // In case of a tie, prefer the cell with the smallest coordinates
+                               return c1.getCoordinates().compareTo(c2.getCoordinates());
+                           })
+                           .orElse(null);
     }
 
     /**
