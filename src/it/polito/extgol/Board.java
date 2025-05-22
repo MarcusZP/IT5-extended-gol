@@ -258,9 +258,13 @@ public class Board {
      * @param lifePointsModifier  the amount of lifePoints this tile will add (or subtract) each generation
      * @return the newly created Interactable tile
      */
-    public static Interactable setInteractableTile(Board board, Coord coord, Integer lifePointsModifier) {
-        // TODO: implement setting an Interactable tile in the board's tiles map
-        return null;
+     public static Interactable setInteractableTile(Board board, Coord coord, Integer lifePointsModifier) {
+        Tile tile = board.getTile(coord);
+        if (tile != null) {
+            tile.setLifePointModifier(lifePointsModifier);
+            return tile; // Tile implementa Interactable
+         }
+         return null;
     }
 
     /**
@@ -270,8 +274,12 @@ public class Board {
      * @return the count of alive cells in gen
      */
     public Integer countCells(Generation generation) {
-        // TODO: count and return the number of cells where isAlive == true
-        return -1;
+        if (generation == null) 
+            return 0;
+
+        return (int)getCellSet().stream()
+                                .filter(Cell::isAlive)
+                                .count();
     }
 
     /**
@@ -282,7 +290,6 @@ public class Board {
      * @return the Cell with maximum lifePoints, or null if no cells are alive
      */
     public Cell getHighestEnergyCell(Generation gen) {
-        // TODO: locate and return the highest-energy cell per the spec
         return null;
     }
 
