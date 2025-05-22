@@ -46,9 +46,14 @@ public class ExtendedGameOfLife {
         for (Tile tile : board.getTiles()) {
             Cell cell = tile.getCell();
             if (cell != null) {
+                System.out.println("Interacting tile at " + tile.getCoordinates().getX() +" : "+ tile.getCoordinates().getY()  + " with modifier " + tile.getLifePointModifier());
+                System.out.println("Before: " + cell.getLifePoints());
                 tile.interact(cell);
+                System.out.println("After: " + cell.getLifePoints());
             }
-    }
+        }
+
+        
 
         // Step 1: Compute next state for each cell based only on current generation state
         Map<Cell, Boolean> nextStates = new HashMap<>();
@@ -63,6 +68,20 @@ public class ExtendedGameOfLife {
             int aliveNeighbors = c.countAliveNeighbors();
             boolean nextState = c.evolve(aliveNeighbors);
 
+
+        // Step 1.1: Update lifePoints based on transition rules
+        if (c.isAlive() && !nextState) {
+            // Cell dies → -1
+            c.setLifePoints(c.getLifePoints() - 1);
+        } else if (c.isAlive() && nextState) {
+            // Cell survives → +1
+            c.setLifePoints(c.getLifePoints() + 1);
+        } else if (!c.isAlive() && nextState) {
+            // Cell is reborn → reset to 0
+            c.setLifePoints(0);
+        }
+
+        
             nextStates.put(c, nextState);
         }
 
@@ -79,6 +98,7 @@ public class ExtendedGameOfLife {
         // Step 4: Persist snapshot of the next generation state
         nextGen.snapCells();
 
+        
         return nextGen;
     }
 
