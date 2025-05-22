@@ -118,9 +118,7 @@ public class ExtendedGameOfLife {
             if(eventMap.containsKey(i)){
                 for(Tile tile : game.getBoard().getTiles()){
                     //applico l'evento a ogni cella
-                    Cell c = tile.getCell();
-
-                    game.unrollEvent(eventMap.get(i), c);
+                    game.unrollEvent(eventMap.get(i), tile.getCell());
                 }
             }
 

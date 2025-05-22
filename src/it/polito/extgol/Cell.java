@@ -70,6 +70,14 @@ public class Cell implements Evolvable, Interactable {
     @OneToOne(mappedBy = "cell", fetch = FetchType.LAZY)
     protected Tile tile;
 
+    /* Persisted type (default BASIC) */
+    @Column(name = "type", nullable = false)
+    protected CellType type=CellType.BASIC ;
+
+    /* Persisted type (non specificato -> default NATIVE) */
+    @Column(name = "mood", nullable = false)
+    protected CellMood mood=CellMood.NAIVE ;
+
     /** Default constructor for JPA compliance. */
     public Cell() {
     }
@@ -258,8 +266,7 @@ public class Cell implements Evolvable, Interactable {
      * @return the number of life points the cell currently has
      */
     public int getLifePoints() {
-        // TODO Auto-generated method stub
-        return 0;
+        return this.lifepoints;
     }
 
     /**
@@ -268,7 +275,9 @@ public class Cell implements Evolvable, Interactable {
      * @param lifePoints the new number of life points to assign to the cell
      */
     public void setLifePoints(int lifePoints) {
-        // TODO Auto-generated method stub
+        if(lifePoints>=0){
+            this.lifepoints=lifePoints;
+        }
     }
 
     /**
@@ -299,7 +308,7 @@ public class Cell implements Evolvable, Interactable {
      * @param mood the CellMood to assign (NAIVE, HEALER, or VAMPIRE)
      */
     public void setMood(CellMood mood) {
-        // TODO Auto-generated method stub
+        this.mood=mood;
     }
 
     /**
@@ -308,8 +317,7 @@ public class Cell implements Evolvable, Interactable {
      * @return the CellMood representing the cell’s interaction style
      */
     public CellMood getMood() {
-        // TODO Auto-generated method stub
-        return null;
+        return mood;
     }
 
 }
