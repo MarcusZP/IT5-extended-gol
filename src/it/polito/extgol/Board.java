@@ -316,9 +316,11 @@ public class Board {
         if (gen == null) 
             return null;
 
-        return getCellSet().stream()
-                           .filter(Cell::isAlive)
-                           .collect(Collectors.groupingBy(Cell::getLifePoints));
+        return gen.getAliveCells().stream()
+              .collect(Collectors.groupingBy(
+                  Cell::getLifePoints,
+                  Collectors.toList()
+              ));
     }
 
     /**
@@ -349,8 +351,12 @@ public class Board {
      * @return a List of the top n Cells by lifePoints, in descending order
      */
     public List<Cell> topEnergyCells(Generation gen, int n) {
-        // TODO: sort alive cells by lifePoints and return the first n
-        return null;
+        if (gen == null || n <= 0) 
+            return null;
+        return gen.getAliveCells().stream()
+                           .sorted((c1, c2) -> Integer.compare(c2.getLifePoints(), c1.getLifePoints()))
+                           .limit(n)
+                           .collect(Collectors.toList());
     }
 
     /**
