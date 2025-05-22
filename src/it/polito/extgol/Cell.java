@@ -52,6 +52,14 @@ public class Cell implements Evolvable, Interactable {
     @Column(name = "lifepoints", nullable = false)
     protected Integer lifepoints = 0;
 
+    /** Persisted type (default BASIC) */
+    @Column(name = "type", nullable = false)
+    protected CellType type=CellType.BASIC ;
+
+    /** Persisted type (non specificato -> default NATIVE) */
+    @Column(name = "mood", nullable = false)
+    protected CellMood mood=CellMood.NAIVE ;
+
     /** Reference to the parent board (read-only). */
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "board_id", nullable = false, updatable = false)
@@ -291,7 +299,7 @@ public class Cell implements Evolvable, Interactable {
      * @param t the CellType to set (e.g., BASIC, HIGHLANDER, LONER, SOCIAL)
      */
     public void setType(CellType t) {
-        // TODO Auto-generated method stub
+        type = t;
     }
 
     /**
@@ -300,7 +308,7 @@ public class Cell implements Evolvable, Interactable {
      * @param mood the CellMood to assign (NAIVE, HEALER, or VAMPIRE)
      */
     public void setMood(CellMood mood) {
-        // TODO Auto-generated method stub
+        this.mood = mood;
     }
 
     /**
@@ -309,8 +317,7 @@ public class Cell implements Evolvable, Interactable {
      * @return the CellMood representing the cell’s interaction style
      */
     public CellMood getMood() {
-        // TODO Auto-generated method stub
-        return null;
+        return mood;
     }
 
 }
