@@ -313,8 +313,12 @@ public class Board {
      * @return a Map from lifePoints value to the List of Cells having that energy
      */
     public Map<Integer, List<Cell>> getCellsByEnergyLevel(Generation gen) {
-        // TODO: build and return grouping of alive cells by lifePoints
-        return null;
+        if (gen == null) 
+            return null;
+
+        return getCellSet().stream()
+                           .filter(Cell::isAlive)
+                           .collect(Collectors.groupingBy(Cell::getLifePoints));
     }
 
     /**
@@ -324,8 +328,17 @@ public class Board {
      * @return a Map from CellType to the count of alive cells of that type
      */
     public Map<CellType, Integer> countCellsByType(Generation gen) {
-        // TODO: query or iterate to count alive cells by CellType
+    if (gen == null) 
         return null;
+
+    return gen.getAliveCells().stream()
+              .collect(Collectors.groupingBy(
+                  Cell::getType,
+                  Collectors.collectingAndThen(
+                      Collectors.counting(),
+                      Long::intValue
+                  )
+              ));
     }
 
     /**

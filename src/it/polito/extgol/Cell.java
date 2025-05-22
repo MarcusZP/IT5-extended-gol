@@ -303,6 +303,15 @@ public class Cell implements Evolvable, Interactable {
     }
 
     /**
+     * Retrieves the current cell type.
+     *
+     * @return the CellType of this cell (e.g., BASIC, HIGHLANDER, LONER, SOCIAL)
+     */
+    public CellType getType() {
+        return type;
+    }
+
+    /**
      * Sets the current mood of this cell, impacting how it interacts with others.
      *
      * @param mood the CellMood to assign (NAIVE, HEALER, or VAMPIRE)
