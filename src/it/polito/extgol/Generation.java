@@ -294,19 +294,7 @@ public class Generation {
      * @throws ExtendedGameOfLifeException if game, board, or cellTypesMap is null
      */
     public static Generation createInitial(Game game, Board board, Map<Coord, CellType> cellTypesMap) {
-        // Objects.requireNonNull(game, "Game cannot be null");
-        // Objects.requireNonNull(board, "Board cannot be null");
-        // Objects.requireNonNull(cellTypesMap, "cellTypesMap cannot be null");
-        // game.clearGenerations();
-        // Generation init = new Generation(game, board, 0);
-        // for (Map.Entry<Coord, CellType> entry : cellTypesMap.entrySet()) {
-        //     Coord coord = entry.getKey();
-        //     CellType type = entry.getValue();
-        //     init.setType(List.of(coord), type);
-        // }
-        // init.snapCells();
-        // game.addGeneration(init, 0);
-        // return init;
+
         return null;
     }
 
@@ -317,8 +305,14 @@ public class Generation {
      * @return a Map from Cell to its Integer lifePoints value
      */
     public Map<Cell, Integer> getEnergyStates() {
-        // TODO: create energy states getter
-        return null;
+        Map<Cell, Integer> energyMap = new HashMap<>();
+        for (Tile tile : board.getTiles()) {
+            Cell cell = tile.getCell();
+            if (cell != null) {
+                energyMap.put(cell, cell.getLifePoints());
+            }
+        }
+            return energyMap;
     }
 
     /**
