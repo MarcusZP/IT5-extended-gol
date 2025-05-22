@@ -201,22 +201,16 @@ public class Tile implements Interactable {
      * @return the integer modifier to a cell’s lifePoints when evolving
      */
     public Integer getLifePointModifier() {
-        // TODO Auto-generated method stub
-
-        if (this.lifePointModifier == 0) {
-            return 0;
-        }
         return lifePointModifier;
     }
 
-    public void SetLifePointModifier(int lifePointModifier) {
+    public void setLifePointModifier(int lifePointModifier) {
         this.lifePointModifier = lifePointModifier;
     }
 
     @Override
     public void interact(Cell other) {
-        // TODO Auto-generated method stub
-        if (other != null) {
+        if (other != null && other.isAlive()) {
             int modified = cell.getLifePoints() + this.lifePointModifier ;
             cell.setLifePoints(modified);
         }
