@@ -50,11 +50,28 @@ public class ExtendedGameOfLife {
                 throw new IllegalStateException("Missing cell on tile " + tile);
             }
 
+            
+            
             int aliveNeighbors = c.countAliveNeighbors();
             boolean nextState = c.evolve(aliveNeighbors);
 
+
+            // Step 1.1: Update lifePoints based on transition rules
+            if (c.isAlive() && !nextState) {
+                // Cell dies → -1
+                c.setLifePoints(c.getLifePoints() - 1);
+            } else if (c.isAlive() && nextState) {
+                // Cell survives → +1
+                c.setLifePoints(c.getLifePoints() + 1);
+            } else if (!c.isAlive() && nextState) {
+                // Cell is reborn → reset to 0
+                c.setLifePoints(0);
+            }
+
+        
             nextStates.put(c, nextState);
         }
+
 
         // Step 2: Instantiate the next Generation based on current
         Generation nextGen = Generation.createNextGeneration(current);
