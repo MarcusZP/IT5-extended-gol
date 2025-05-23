@@ -275,9 +275,7 @@ public class Cell implements Evolvable, Interactable {
      * @param lifePoints the new number of life points to assign to the cell
      */
     public void setLifePoints(int lifePoints) {
-        if(lifePoints>=0){
-            this.lifepoints=lifePoints;
-        }
+        this.lifepoints=lifePoints;
     }
 
     /**
