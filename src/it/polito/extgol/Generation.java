@@ -114,8 +114,14 @@ public class Generation {
      * @param type   the cell type to assign
      */
     public void setType(List<Coord> coords, CellType type) {
-
         // to be implemented for R1
+        for(Coord c : coords){
+            Tile tile = board.getTile(c);
+
+            if(tile != null){
+                tile.getCell().setType(type);
+            }
+        }
     }
 
     /**
@@ -309,7 +315,7 @@ public class Generation {
             Tile tile = board.getTile(coord);
             Cell cell = tile.getCell();
 
-            //cella viva e ne definisco il tipo
+            //cell marked alive and setted CellType
             cell.setAlive(true);
             cell.setType(type);
         }

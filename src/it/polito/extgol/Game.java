@@ -71,7 +71,7 @@ public class Game {
     private List<Generation> generations = new ArrayList<>();
 
     @Transient
-    private Map<Integer, EventType> eventSchedule = new HashMap<>();
+    private Map<Integer, EventType> eventMapInternal = new HashMap<>();
 
     /**
      * Default constructor for JPA.
@@ -247,14 +247,14 @@ public class Game {
     public void unrollEvent(EventType event, Cell cell) {
         // TODO: implement event application logic
         switch (event) {
-            case CATACLYSM -> //tutte le Tile azzerano i lifePoints delle cellule che contengono
+            case CATACLYSM -> //all Tiles reset all lifePoints from the Cell they hold to 0
                 cell.setLifePoints(0);
-            case FAMINE -> //tutte le Tile assorbono esattamente 1 lifePoint dalla cellula
+            case FAMINE -> //all Tiles absorb exactly 1 lifePoints from the Cell they hold
                 cell.setLifePoints(cell.getLifePoints()-1);
-            case BLOOM -> //le Tile donano esattamente 2 lifePoints alla cellula
+            case BLOOM -> //Tiles grant exactly 2 lifePoints to the cells sitting on them
                 cell.setLifePoints(cell.getLifePoints()+2);
             case BLOOD_MOON -> {
-                //`VAMPIRE`s gain the ability to turn healers into `VAMPIRE`s with their bite.
+                //VAMPIREs gain the ability to turn healers into VAMPIREs with their bite
                 if(cell.getMood() == CellMood.VAMPIRE){
                     for(Tile t : cell.getNeighbors()){
                         Cell c = t.getCell();
@@ -266,7 +266,7 @@ public class Game {
                 }
             }
             case SANCTUARY -> {
-                //all `Tile`s grant each `HEALER` `1` `lifePoints`, all `VAMPIRE`s are immediately turned into `NAIVE`.
+                //all Tiles grant each HEALER 1 lifePoints, all VAMPIREs are immediately turned into NAIVE
                 if(cell.getMood() == CellMood.HEALER){
                     cell.setLifePoints(cell.getLifePoints()+1);
                 } else if(cell.getMood() == CellMood.VAMPIRE){
@@ -310,7 +310,7 @@ public class Game {
      */
     public Map<Integer, EventType> getEventMapInternal() {
         // TODO: return the actual event schedule map
-        return this.eventSchedule;
+        return this.eventMapInternal;
     }
 
     /**

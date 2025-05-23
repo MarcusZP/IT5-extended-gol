@@ -131,13 +131,14 @@ public class ExtendedGameOfLife {
         // TODO: implement for R3
         Generation current = game.getStart();
         for(int i = 0; i < steps; i++){
-            //devo controllare gli step a cui devo applicare eventi
+            //check the generation (step) to apply EventType
             if(eventMap.containsKey(i)){
                 for(Tile tile : game.getBoard().getTiles()){
-                    //applico l'evento a ogni cella
+
+                    //apply EventType for each cell
                     game.unrollEvent(eventMap.get(i), tile.getCell());
                 }
-                //aggiungo la coppia generazione-evento alla mappa di game
+                //add Generation (step) - EventType to eventMapInternal of the game
                 game.getEventMapInternal().put(i, eventMap.get(i));
             }
 
