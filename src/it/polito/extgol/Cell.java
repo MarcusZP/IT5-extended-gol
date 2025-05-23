@@ -1,6 +1,5 @@
 package it.polito.extgol;
 
-import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -51,7 +50,7 @@ public class Cell implements Evolvable, Interactable {
 
     /** Persisted lifepoints (default 0) */
     @Column(name = "lifepoints", nullable = false)
-    protected Integer lifePoints = 0;
+    protected Integer lifepoints = 0;
 
     /** Persisted type (default BASIC) */
     @Column(name = "type", nullable = false)
@@ -157,17 +156,16 @@ public class Cell implements Evolvable, Interactable {
         willLive=specialAlive(willLive,aliveNeighbors);
         // Otherwise (2 or 3 neighbors on a live cell) nothing changes and willLive
         // remains true
-        if(this.isAlive&&!willLive&&lifePoints>0){
-            lifePoints--;
+        if(this.isAlive&&!willLive&&lifepoints>0){
+            lifepoints--;
         }else if(this.isAlive&&willLive){
-            lifePoints++;
+            lifepoints++;
         }else if(!this.isAlive&&willLive){
-            lifePoints=0;
+            lifepoints=0;
         }
-        if(lifePoints==0){
+        if(lifepoints<0){
             willLive=false;
         }
-        isAlive=willLive;
         return willLive;
     }
 
@@ -293,7 +291,7 @@ public class Cell implements Evolvable, Interactable {
      * @return the number of life points the cell currently has
      */
     public int getLifePoints() {
-        return this.lifePoints;
+        return this.lifepoints;
     }
 
     /**
@@ -302,9 +300,7 @@ public class Cell implements Evolvable, Interactable {
      * @param lifePoints the new number of life points to assign to the cell
      */
     public void setLifePoints(int lifePoints) {
-        if(lifePoints>=0){
-            this.lifePoints=lifePoints;
-        }
+            this.lifepoints=lifePoints;
     }
 
     /**
@@ -320,34 +316,30 @@ public class Cell implements Evolvable, Interactable {
         if(this.getMood()==CellMood.HEALER){ //this healer
             if((otherCell.getMood()==CellMood.NAIVE)){
                 otherCell.setLifePoints(otherCell.getLifePoints()+1);
-            }else if(otherCell.getMood()==CellMood.VAMPIRE){
-                this.lifePoints--;
+            }else if(otherCell.getMood()==CellMood.VAMPIRE&&this.lifepoints>=0){
+                this.lifepoints--;
                 otherCell.setLifePoints(otherCell.getLifePoints()+1);
             }
 
 
         }else if(this.getMood()==CellMood.VAMPIRE){ //this vampire
             if((otherCell.getMood()==CellMood.HEALER ||otherCell.getMood()==CellMood.NAIVE)
-                &&otherCell.getLifePoints()>0){
+                &&otherCell.getLifePoints()>=0){
                 otherCell.setLifePoints(otherCell.getLifePoints()-1);
                 this.setLifePoints(this.getLifePoints()+1);
+                otherCell.setMood(this.mood);
 
             }
-            if(otherCell.getMood()==CellMood.NAIVE){
-                otherCell.setMood(this.mood);
-                }
 
         }else if(this.getMood()==CellMood.NAIVE){ //this native
-            if(otherCell.getMood()==CellMood.VAMPIRE&&this.lifePoints>0){
-               this.lifePoints--;
+            if(otherCell.getMood()==CellMood.VAMPIRE&&this.lifepoints>=0){
+                this.lifepoints--;
                 otherCell.setLifePoints(otherCell.getLifePoints()+1);
+                this.setMood(otherCell.getMood());
                 
             }else if(otherCell.getMood()==CellMood.HEALER){
-                    this.setLifePoints(this.getLifePoints()+1);
+                this.setLifePoints(this.getLifePoints()+1);
                 }
-            if(otherCell.getMood()==CellMood.VAMPIRE){
-                this.setMood(otherCell.getMood());
-            }
         }
     }
 
