@@ -345,7 +345,13 @@ public class Generation {
      */
     public Map<Cell, Boolean> getCellAlivenessStates() {
         // TODO: create aliveness states getter
-        return null;
+        Map<Cell, Boolean> cellAlivenessState = new HashMap<>();
+
+        for(Cell c : board.getCellSet()){
+            cellAlivenessState.put(c, c.isAlive());
+        }
+
+        return Map.copyOf(cellAlivenessState);
     }
 
     /**
@@ -357,7 +363,12 @@ public class Generation {
      */
     public Map<Cell, CellMood> getMoodStates() {
         // TODO: create mood states getter
-        return null;
+        Map<Cell, CellMood> moodStates = new HashMap<>();
+
+        for(Cell c : board.getCellSet()){
+            moodStates.put(c, c.getMood());
+        }
+        return moodStates;
     }
 
     /**
