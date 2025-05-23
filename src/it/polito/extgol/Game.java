@@ -17,6 +17,7 @@ import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.OrderColumn;
 import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 
 /**
  * Entity representing a Game of Life simulation instance.
@@ -68,6 +69,9 @@ public class Game {
     )
     @OrderColumn(name = "generation_index")
     private List<Generation> generations = new ArrayList<>();
+
+    @Transient
+    private Map<Integer, EventType> eventSchedule = new HashMap<>();
 
     /**
      * Default constructor for JPA.
@@ -306,7 +310,7 @@ public class Game {
      */
     public Map<Integer, EventType> getEventMapInternal() {
         // TODO: return the actual event schedule map
-        return new HashMap<>();
+        return this.eventSchedule;
     }
 
     /**

@@ -120,6 +120,8 @@ public class ExtendedGameOfLife {
                     //applico l'evento a ogni cella
                     game.unrollEvent(eventMap.get(i), tile.getCell());
                 }
+                //aggiungo la coppia generazione-evento alla mappa di game
+                game.getEventMapInternal().put(i, eventMap.get(i));
             }
 
             Generation next = evolve(current);
