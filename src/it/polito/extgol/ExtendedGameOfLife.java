@@ -129,6 +129,10 @@ public class ExtendedGameOfLife {
      */
     public Game run(Game game, int steps, Map<Integer, EventType> eventMap) {
         // TODO: implement for R3
+        Objects.requireNonNull(game, "Game cannot be null");
+        Objects.requireNonNull(steps, "steps cannot be null");
+        Objects.requireNonNull(eventMap, "eventMap cannot be null");
+
         Generation current = game.getStart();
         for(int i = 0; i < steps; i++){
             //check the generation (step) to apply EventType
