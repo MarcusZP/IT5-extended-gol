@@ -19,6 +19,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.MapKeyJoinColumn;
 import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 import jakarta.persistence.UniqueConstraint;
 
 /**
@@ -68,6 +69,16 @@ public class Generation {
     @MapKeyJoinColumn(name = "cell_id")
     @Column(name = "is_alive", nullable = false)
     private Map<Cell, Boolean> cellAlivenessStates = new HashMap<>();
+
+
+    @Transient
+    private Map<Cell, Integer> cellEnergyStates = new HashMap<>();
+
+    public Map<Cell, Integer> getCellEnergyStates() {
+        // Return an unmodifiable snapshot of the cell energy states
+        return Map.copyOf(cellEnergyStates);
+    }
+    
 
     /**
      * Protected no-argument constructor required by JPA.
@@ -190,15 +201,20 @@ public class Generation {
      */
     public Map<Cell, Boolean> snapCells() {
         cellAlivenessStates.clear();
+        // Clear previous energy states to ensure fresh snapshot
+        cellEnergyStates.clear();
         for (Tile tile : board.getTiles()) {
             Cell cell = tile.getCell();
             if (cell == null) {
                 throw new IllegalStateException("Each tile should hold a cell!");
             }
+            if (cell.isAlive())
+                cellEnergyStates.put(cell, cell.getLifePoints());
             cellAlivenessStates.put(cell, cell.isAlive());
         }
         return Map.copyOf(cellAlivenessStates);
     }
+
 
     /**
      * Retrieves all cells that are marked as alive in this generation’s snapshot.
