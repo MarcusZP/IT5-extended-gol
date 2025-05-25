@@ -385,9 +385,9 @@ public class Board {
         if (gen == null) 
             return null;
 
-        return gen.getAliveCells().stream()
-              .mapToInt(Cell::getLifePoints)
-              .summaryStatistics();
+        return gen.getCellEnergyStates().values().stream()
+                .mapToInt(Integer::intValue)
+                .summaryStatistics();
     }
 
     /**
@@ -398,7 +398,16 @@ public class Board {
      * @return a Map from generation step index to its IntSummaryStatistics
      */
     public Map<Integer, IntSummaryStatistics> getTimeSeriesStats(int fromStep, int toStep) {
-        // TODO: iterate generations in range and compute energyStatistics for each
-        return null;
+        if (fromStep < 0 || toStep < fromStep)
+            return null;
+        Map<Integer, IntSummaryStatistics> statsMap = new HashMap<>();
+        for (int step = fromStep; step <= toStep; step++) {
+            Generation gen = game.getGenerations().get(step);
+            if (gen != null) {
+                IntSummaryStatistics stats = energyStatistics(gen);
+                statsMap.put(step, stats);
+            }
+        }
+        return statsMap;
     }
 }

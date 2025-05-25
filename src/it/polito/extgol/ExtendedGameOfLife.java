@@ -46,10 +46,10 @@ public class ExtendedGameOfLife {
         for (Tile tile : board.getTiles()) {
             Cell cell = tile.getCell();
             if (cell != null) {
-                System.out.println("Interacting tile at " + tile.getCoordinates().getX() +" : "+ tile.getCoordinates().getY()  + " with modifier " + tile.getLifePointModifier());
-                System.out.println("Before: " + cell.getLifePoints());
+                //System.out.println("Interacting tile at " + tile.getCoordinates().getX() +" : "+ tile.getCoordinates().getY()  + " with modifier " + tile.getLifePointModifier());
+                //System.out.println("Before: " + cell.getLifePoints());
                 tile.interact(cell);
-                System.out.println("After: " + cell.getLifePoints());
+                //System.out.println("After: " + cell.getLifePoints());
             }
         }
 
