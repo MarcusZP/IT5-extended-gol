@@ -366,8 +366,13 @@ public class Board {
      * @return a Map from neighbor count to the List of Cells having that many alive neighbors
      */
     public Map<Integer, List<Cell>> groupByAliveNeighborCount(Generation gen) {
-        // TODO: group alive cells based on countAliveNeighbors()
-        return null;
+        if (gen == null)
+            return null;
+        return gen.getAliveCells().stream()
+              .collect(Collectors.groupingBy(
+                  Cell::countAliveNeighbors,
+                  Collectors.toList()
+              ));
     }
 
     /**
