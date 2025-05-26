@@ -125,8 +125,14 @@ public class Generation {
      * @param type   the cell type to assign
      */
     public void setType(List<Coord> coords, CellType type) {
-
         // to be implemented for R1
+        for(Coord c : coords){
+            Tile tile = board.getTile(c);
+
+            if(tile != null){
+                tile.getCell().setType(type);
+            }
+        }
     }
 
     /**
@@ -309,9 +315,30 @@ public class Generation {
      * @return a new Generation representing step 0 with the given cell types alive
      * @throws ExtendedGameOfLifeException if game, board, or cellTypesMap is null
      */
-    public static Generation createInitial(Game game, Board board, Map<Coord, CellType> cellTypesMap) {
+    public static Generation createInitial(Game game, Board board, Map<Coord, CellType> cellTypesMap){
+        // TODO: create specialized factory
+        Objects.requireNonNull(game, "Game cannot be null");
+        Objects.requireNonNull(board, "Board cannot be null");
+        Objects.requireNonNull(cellTypesMap, "aliveCells cannot be null");
 
-        return null;
+        game.clearGenerations();
+        Generation init = new Generation(game, board, 0);
+
+        for (Map.Entry<Coord, CellType> en : cellTypesMap.entrySet()) {
+            Coord coord = en.getKey();
+            CellType type = en.getValue();
+
+            Tile tile = board.getTile(coord);
+            Cell cell = tile.getCell();
+
+            //cella viva e ne definisco il tipo
+            cell.setAlive(true);
+            cell.setType(type);
+        }
+
+        init.snapCells();
+        game.addGeneration(init, 0);
+        return init;
     }
 
     /**
