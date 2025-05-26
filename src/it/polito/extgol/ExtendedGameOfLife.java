@@ -1,7 +1,10 @@
 package it.polito.extgol;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityTransaction;
@@ -33,8 +36,11 @@ public class ExtendedGameOfLife {
      */
     public Generation evolve(Generation current) {
         Objects.requireNonNull(current, "Current generation cannot be null");
+        
         Board board = current.getBoard();
         Game game = current.getGame();
+        Set<Link> link=new HashSet<>();  
+        Link l;
         
         // Ensure current generation is properly initialized
         if (board == null || game == null) {
@@ -49,8 +55,29 @@ public class ExtendedGameOfLife {
                 //System.out.println("Interacting tile at " + tile.getCoordinates().getX() +" : "+ tile.getCoordinates().getY()  + " with modifier " + tile.getLifePointModifier());
                 //System.out.println("Before: " + cell.getLifePoints());
                 tile.interact(cell);
-                //System.out.println("After: " + cell.getLifePoints());
-            }
+                for(Tile t: cell.getNeighbors()){
+                    l=new Link(cell,t.getCell());
+                    if(t.getCell()!=null&&t.getCell().isAlive()&&cell.isAlive()){
+                        if(link.isEmpty()){
+                            link.add(l);
+                        }
+                        for (Link li : new HashSet<>(link)) {
+                            if(li.getC()[0]!=cell&&li.getC()[1]!=t.getCell()||
+                            li.getC()[1]!=cell&&li.getC()[0]!=t.getCell()){
+                                System.err.println(li.getC()[0]);
+                                System.err.println(cell+"\n");
+                                link.add(l);
+                            }
+                        }
+                        
+                    }
+                }    
+            }   
+        }
+        link.stream().distinct().forEach(s->System.out.println(+s.getC()[0].getX()+" "+s.getC()[0].getY()+"\n"+s.getC()[1].getX()+" "+s.getC()[1].getY()+"\n\n"));
+        System.out.println(link.size());
+        for (Link li : link) {
+               li.getC()[0].interact(li.getC()[1]);
         }
 
         

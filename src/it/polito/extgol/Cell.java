@@ -58,7 +58,7 @@ public class Cell implements Evolvable, Interactable {
 
     /** Persisted type (non specificato -> default NATIVE) */
     @Column(name = "mood", nullable = false)
-    protected CellMood mood=CellMood.NAIVE ;
+    protected CellMood mood/*=CellMood.NAIVE*/ ;
 
     /** Reference to the parent board (read-only). */
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
@@ -77,7 +77,8 @@ public class Cell implements Evolvable, Interactable {
     /** Transient list tracking generations this cell belongs to. */
     @Transient
     protected List<Generation> generations = new ArrayList<>();
-
+    @Transient
+    protected Boolean flag_interact =false;
     /** Back-reference: Tile owns the foreign key mapping. */
     @OneToOne(mappedBy = "cell", fetch = FetchType.LAZY)
     protected Tile tile;
@@ -315,6 +316,9 @@ public class Cell implements Evolvable, Interactable {
      */
     @Override
     public void interact(Cell otherCell) {
+        if(otherCell.flag_interact){
+            return;
+        }
         if(this.getMood()==CellMood.HEALER){ //this healer
             if((otherCell.getMood()==CellMood.NAIVE)){
                 otherCell.setLifePoints(otherCell.getLifePoints()+1);
@@ -329,7 +333,9 @@ public class Cell implements Evolvable, Interactable {
                 &&otherCell.getLifePoints()>=0){
                 otherCell.setLifePoints(otherCell.getLifePoints()-1);
                 this.setLifePoints(this.getLifePoints()+1);
-                otherCell.setMood(this.mood);
+                if(otherCell.getMood()==CellMood.NAIVE){
+                    otherCell.setMood(this.mood);
+                }
 
             }
 
@@ -343,6 +349,7 @@ public class Cell implements Evolvable, Interactable {
                 this.setLifePoints(this.getLifePoints()+1);
                 }
         }
+        otherCell.flag_interact=true;
     }
 
     /**
