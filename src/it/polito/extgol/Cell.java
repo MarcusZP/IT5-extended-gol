@@ -156,7 +156,7 @@ public class Cell implements Evolvable, Interactable {
         willLive=specialAlive(willLive,aliveNeighbors);
         // Otherwise (2 or 3 neighbors on a live cell) nothing changes and willLive
         // remains true
-        if(this.isAlive&&!willLive&&lifepoints>0){
+        if(this.isAlive&&!willLive){
             lifepoints--;
         }else if(this.isAlive&&willLive){
             lifepoints++;
