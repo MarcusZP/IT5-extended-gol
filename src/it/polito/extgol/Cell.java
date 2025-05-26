@@ -60,6 +60,10 @@ public class Cell implements Evolvable, Interactable {
     @Column(name = "mood", nullable = false)
     protected CellMood mood=CellMood.NAIVE ;
 
+     /** Persisted type (default 0) */
+    @Column(name = "nGen", nullable = false)
+    protected int nGen=0;
+
     /** Reference to the parent board (read-only). */
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "board_id", nullable = false, updatable = false)
@@ -121,6 +125,17 @@ public class Cell implements Evolvable, Interactable {
      * @param aliveNeighbors the count of alive neighboring cells
      * @return true if the cell will live, false otherwise
      */
+    private Boolean specialAlive(Boolean willAlive,int aliveNeighbors){
+        if(type==CellType.HIGHLANDER&&nGen<3&&!willAlive){
+            willAlive=true;
+            nGen++;
+        }else if(type==CellType.LONER && aliveNeighbors>0&&aliveNeighbors <= 3){
+            willAlive=true;
+        }else if(type==CellType.SOCIAL && aliveNeighbors>=3&&aliveNeighbors <= 8){
+            willAlive=true;
+        }
+        return willAlive;
+    }
     @Override
     public Boolean evolve(int aliveNeighbors) {
         // Start by assuming the cell retains its current state
@@ -138,9 +153,19 @@ public class Cell implements Evolvable, Interactable {
         else if (!this.isAlive && aliveNeighbors == 3) {
             willLive = true;
         }
+        willLive=specialAlive(willLive,aliveNeighbors);
         // Otherwise (2 or 3 neighbors on a live cell) nothing changes and willLive
         // remains true
-
+        if(this.isAlive&&!willLive&&lifepoints>0){
+            lifepoints--;
+        }else if(this.isAlive&&willLive){
+            lifepoints++;
+        }else if(!this.isAlive&&willLive){
+            lifepoints=0;
+        }
+        if(lifepoints<0){
+            willLive=false;
+        }
         return willLive;
     }
 
@@ -288,7 +313,34 @@ public class Cell implements Evolvable, Interactable {
      */
     @Override
     public void interact(Cell otherCell) {
-        // TODO Auto-generated method stub
+        if(this.getMood()==CellMood.HEALER){ //this healer
+            if((otherCell.getMood()==CellMood.NAIVE)){
+                otherCell.setLifePoints(otherCell.getLifePoints()+1);
+            }else if(otherCell.getMood()==CellMood.VAMPIRE&&this.lifepoints>=0){
+                this.lifepoints--;
+                otherCell.setLifePoints(otherCell.getLifePoints()+1);
+            }
+
+
+        }else if(this.getMood()==CellMood.VAMPIRE){ //this vampire
+            if((otherCell.getMood()==CellMood.HEALER ||otherCell.getMood()==CellMood.NAIVE)
+                &&otherCell.getLifePoints()>=0){
+                otherCell.setLifePoints(otherCell.getLifePoints()-1);
+                this.setLifePoints(this.getLifePoints()+1);
+                otherCell.setMood(this.mood);
+
+            }
+
+        }else if(this.getMood()==CellMood.NAIVE){ //this native
+            if(otherCell.getMood()==CellMood.VAMPIRE&&this.lifepoints>=0){
+                this.lifepoints--;
+                otherCell.setLifePoints(otherCell.getLifePoints()+1);
+                this.setMood(otherCell.getMood());
+                
+            }else if(otherCell.getMood()==CellMood.HEALER){
+                this.setLifePoints(this.getLifePoints()+1);
+                }
+        }
     }
 
     /**
