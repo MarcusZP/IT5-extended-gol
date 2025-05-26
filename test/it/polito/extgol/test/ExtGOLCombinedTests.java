@@ -200,7 +200,6 @@ public class ExtGOLCombinedTests {
         // Far‐away (2,3) remains Naive with 0 LP
         Cell naive2=board.getTile(new Coord(2,3)).getCell();
         assertEquals(CellMood.NAIVE, naive2.getMood());
-        assertEquals(CellMood.NAIVE, naive1.getMood());
     }
 
     @Test

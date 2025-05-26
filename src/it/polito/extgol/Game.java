@@ -27,7 +27,7 @@ import jakarta.persistence.Transient;
  * as well as operations for evolving and querying game state.
  */
 @Entity
-@Table(name = "games")
+@Table(name = "game")
 public class Game {
 
     @Id

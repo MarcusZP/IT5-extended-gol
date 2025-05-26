@@ -113,3 +113,4 @@ public class ExtGOLR3GameTests {
         assertEquals("FAMINE should subtract 1 lifePoint, and death another one", 3, lp);
     }
 }
+
