@@ -60,10 +60,6 @@ public class Cell implements Evolvable, Interactable {
     @Column(name = "mood", nullable = false)
     protected CellMood mood=CellMood.NAIVE ;
 
-     /** Persisted type (default 0) */
-    @Column(name = "nGen", nullable = false)
-    protected int nGen=0;
-
     /** Reference to the parent board (read-only). */
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "board_id", nullable = false, updatable = false)
@@ -85,14 +81,6 @@ public class Cell implements Evolvable, Interactable {
     /** Back-reference: Tile owns the foreign key mapping. */
     @OneToOne(mappedBy = "cell", fetch = FetchType.LAZY)
     protected Tile tile;
-
-    /* Persisted type (default BASIC) */
-    @Column(name = "type", nullable = false)
-    protected CellType type=CellType.BASIC ;
-
-    /* Persisted type (non specificato -> default NATIVE) */
-    @Column(name = "mood", nullable = false)
-    protected CellMood mood=CellMood.NAIVE ;
 
     /** Default constructor for JPA compliance. */
     public Cell() {
@@ -122,18 +110,6 @@ public class Cell implements Evolvable, Interactable {
         this.tile = t;
         this.board = b;
         this.game = g;
-    }
-
-    private Boolean specialAlive(Boolean willAlive,int aliveNeighbors){
-        if(type==CellType.HIGHLANDER&&nGen<3&&!willAlive){
-            willAlive=true;
-            nGen++;
-        }else if(type==CellType.LONER && aliveNeighbors>0&&aliveNeighbors <= 3){
-            willAlive=true;
-        }else if(type==CellType.SOCIAL && aliveNeighbors>=3&&aliveNeighbors <= 8){
-            willAlive=true;
-        }
-        return willAlive;
     }
 
     /**

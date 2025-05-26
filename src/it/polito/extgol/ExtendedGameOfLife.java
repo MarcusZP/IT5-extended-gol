@@ -83,10 +83,6 @@ public class ExtendedGameOfLife {
 
         
             nextStates.put(c, nextState);
-        }
-        */
-        
-            nextStates.put(c, nextState);
         } 
 
 
