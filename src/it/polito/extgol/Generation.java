@@ -331,11 +331,11 @@ public class Generation {
             Tile tile = board.getTile(coord);
             Cell cell = tile.getCell();
 
-            //cella viva e ne definisco il tipo
+            //cell marked alive and setted CellType
             cell.setAlive(true);
             cell.setType(type);
         }
-
+        
         init.snapCells();
         game.addGeneration(init, 0);
         return init;
@@ -366,7 +366,13 @@ public class Generation {
      */
     public Map<Cell, Boolean> getCellAlivenessStates() {
         // TODO: create aliveness states getter
-        return null;
+        Map<Cell, Boolean> cellAlivenessState = new HashMap<>();
+
+        for(Cell c : board.getCellSet()){
+            cellAlivenessState.put(c, c.isAlive());
+        }
+
+        return Map.copyOf(cellAlivenessState);
     }
 
     /**
@@ -378,7 +384,12 @@ public class Generation {
      */
     public Map<Cell, CellMood> getMoodStates() {
         // TODO: create mood states getter
-        return null;
+        Map<Cell, CellMood> moodStates = new HashMap<>();
+
+        for(Cell c : board.getCellSet()){
+            moodStates.put(c, c.getMood());
+        }
+        return moodStates;
     }
 
     /**

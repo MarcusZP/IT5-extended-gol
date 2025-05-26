@@ -69,21 +69,22 @@ public class ExtendedGameOfLife {
             boolean nextState = c.evolve(aliveNeighbors);
 
 
-        // Step 1.1: Update lifePoints based on transition rules
-        /*  if (c.isAlive() && !nextState) {
-            // Cell dies → -1
-            c.setLifePoints(c.getLifePoints() - 1);
-        } else if (c.isAlive() && nextState) {
-            // Cell survives → +1
-            c.setLifePoints(c.getLifePoints() + 1);
-        } else if (!c.isAlive() && nextState) {
-            // Cell is reborn → reset to 0
-            c.setLifePoints(0);
-        }
-        */
+            /* Step 1.1: Update lifePoints based on transition rules
+            if (c.isAlive() && !nextState) {
+                // Cell dies → -1
+                c.setLifePoints(c.getLifePoints() - 1);
+            } else if (c.isAlive() && nextState) {
+                // Cell survives → +1
+                c.setLifePoints(c.getLifePoints() + 1);
+            } else if (!c.isAlive() && nextState) {
+                // Cell is reborn → reset to 0
+                c.setLifePoints(0);
+            }*/
+
         
             nextStates.put(c, nextState);
         } 
+
 
         // Step 2: Instantiate the next Generation based on current
         Generation nextGen = Generation.createNextGeneration(current);
@@ -142,7 +143,28 @@ public class ExtendedGameOfLife {
      */
     public Game run(Game game, int steps, Map<Integer, EventType> eventMap) {
         // TODO: implement for R3
-        return null;
+        Objects.requireNonNull(game, "Game cannot be null");
+        Objects.requireNonNull(steps, "steps cannot be null");
+        Objects.requireNonNull(eventMap, "eventMap cannot be null");
+
+        Generation current = game.getStart();
+        for(int i = 0; i < steps; i++){
+            //check the generation (step) to apply EventType
+            if(eventMap.containsKey(i)){
+                for(Tile tile : game.getBoard().getTiles()){
+
+                    //apply EventType for each cell
+                    game.unrollEvent(eventMap.get(i), tile.getCell());
+                }
+                //add Generation (step) - EventType to eventMapInternal of the game
+                game.getEventMapInternal().put(i, eventMap.get(i));
+            }
+
+            Generation next = evolve(current);
+            current = next;
+            game.addGeneration(next);
+        }
+        return game;
     }
 
     /**

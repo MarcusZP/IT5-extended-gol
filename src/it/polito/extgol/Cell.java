@@ -60,10 +60,6 @@ public class Cell implements Evolvable, Interactable {
     @Column(name = "mood", nullable = false)
     protected CellMood mood=CellMood.NAIVE ;
 
-     /** Persisted type (default 0) */
-    @Column(name = "nGen", nullable = false)
-    protected int nGen=0;
-
     /** Reference to the parent board (read-only). */
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "board_id", nullable = false, updatable = false)
@@ -73,6 +69,10 @@ public class Cell implements Evolvable, Interactable {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "game_id", nullable = false, updatable = false)
     protected Game game;
+
+     /** Persisted type (default 0) */
+    @Column(name = "nGen", nullable = false)
+    protected int nGen=0;
 
     /** Transient list tracking generations this cell belongs to. */
     @Transient
@@ -156,6 +156,7 @@ public class Cell implements Evolvable, Interactable {
         willLive=specialAlive(willLive,aliveNeighbors);
         // Otherwise (2 or 3 neighbors on a live cell) nothing changes and willLive
         // remains true
+
         if(this.isAlive&&!willLive){
             lifepoints--;
         }else if(this.isAlive&&willLive){
@@ -166,6 +167,7 @@ public class Cell implements Evolvable, Interactable {
         if(lifepoints<0){
             willLive=false;
         }
+
         return willLive;
     }
 
@@ -300,7 +302,7 @@ public class Cell implements Evolvable, Interactable {
      * @param lifePoints the new number of life points to assign to the cell
      */
     public void setLifePoints(int lifePoints) {
-            this.lifepoints=lifePoints;
+        this.lifepoints=lifePoints;
     }
 
     /**
@@ -367,7 +369,7 @@ public class Cell implements Evolvable, Interactable {
      * @param mood the CellMood to assign (NAIVE, HEALER, or VAMPIRE)
      */
     public void setMood(CellMood mood) {
-        this.mood = mood;
+        this.mood=mood;
     }
 
     /**

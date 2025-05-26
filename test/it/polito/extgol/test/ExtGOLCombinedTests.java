@@ -18,9 +18,9 @@ import it.polito.extgol.ExtendedGameOfLife;
 import it.polito.extgol.Game;
 import it.polito.extgol.Generation;
 import it.polito.extgol.JPAUtil;
+import static it.polito.extgol.test.TestBranchUtils.assumeBranch;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityTransaction;
-import static it.polito.extgol.test.TestBranchUtils.assumeBranch;
 
 /**
  * JUnit test suite for the basic GOL
@@ -198,7 +198,7 @@ public class ExtGOLCombinedTests {
         assertEquals(CellMood.VAMPIRE, naive1.getMood());
         
         // Far‐away (2,3) remains Naive with 0 LP
-        Cell naive2=board.getTile(new Coord(2,3)).getCell();        
+        Cell naive2=board.getTile(new Coord(2,3)).getCell();
         assertEquals(CellMood.NAIVE, naive2.getMood());
     }
 

@@ -17,6 +17,7 @@ import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.OrderColumn;
 import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 
 /**
  * Entity representing a Game of Life simulation instance.
@@ -68,6 +69,9 @@ public class Game {
     )
     @OrderColumn(name = "generation_index")
     private List<Generation> generations = new ArrayList<>();
+
+    @Transient
+    private Map<Integer, EventType> eventMapInternal = new HashMap<>();
 
     /**
      * Default constructor for JPA.
@@ -242,6 +246,35 @@ public class Game {
      */
     public void unrollEvent(EventType event, Cell cell) {
         // TODO: implement event application logic
+        switch (event) {
+            case CATACLYSM -> //all Tiles reset all lifePoints from the Cell they hold to 0
+                cell.setLifePoints(0);
+            case FAMINE -> //all Tiles absorb exactly 1 lifePoints from the Cell they hold
+                cell.setLifePoints(cell.getLifePoints()-1);
+            case BLOOM -> //Tiles grant exactly 2 lifePoints to the cells sitting on them
+                cell.setLifePoints(cell.getLifePoints()+2);
+            case BLOOD_MOON -> {
+                //VAMPIREs gain the ability to turn healers into VAMPIREs with their bite
+                if(cell.getMood() == CellMood.VAMPIRE){
+                    for(Tile t : cell.getNeighbors()){
+                        Cell c = t.getCell();
+
+                        if(c.getMood() == CellMood.HEALER){
+                            c.setMood(CellMood.VAMPIRE);
+                        }
+                    }
+                }
+            }
+            case SANCTUARY -> {
+                //all Tiles grant each HEALER 1 lifePoints, all VAMPIREs are immediately turned into NAIVE
+                if(cell.getMood() == CellMood.HEALER){
+                    cell.setLifePoints(cell.getLifePoints()+1);
+                } else if(cell.getMood() == CellMood.VAMPIRE){
+                    cell.setMood(CellMood.NAIVE);
+                }
+            }
+            default -> throw new AssertionError();
+        }
     }
 
     /**
@@ -264,6 +297,9 @@ public class Game {
      */
     public void setMoods(CellMood mood, List<Coord> coordinates) {
         // TODO: implement moods assignment for specified coordinates
+        for(Coord c : coordinates){
+            this.getBoard().getTile(c).getCell().setMood(mood);
+        }
     }
 
     /**
@@ -274,7 +310,7 @@ public class Game {
      */
     public Map<Integer, EventType> getEventMapInternal() {
         // TODO: return the actual event schedule map
-        return new HashMap<>();
+        return this.eventMapInternal;
     }
 
     /**
