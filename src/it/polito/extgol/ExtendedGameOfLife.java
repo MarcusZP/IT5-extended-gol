@@ -56,7 +56,7 @@ public class ExtendedGameOfLife {
             boolean nextState = c.evolve(aliveNeighbors);
 
 
-            // Step 1.1: Update lifePoints based on transition rules
+            /* Step 1.1: Update lifePoints based on transition rules
             if (c.isAlive() && !nextState) {
                 // Cell dies → -1
                 c.setLifePoints(c.getLifePoints() - 1);
@@ -66,7 +66,7 @@ public class ExtendedGameOfLife {
             } else if (!c.isAlive() && nextState) {
                 // Cell is reborn → reset to 0
                 c.setLifePoints(0);
-            }
+            }*/
 
         
             nextStates.put(c, nextState);

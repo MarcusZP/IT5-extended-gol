@@ -62,6 +62,10 @@ public class Cell implements Evolvable, Interactable {
     @JoinColumn(name = "game_id", nullable = false, updatable = false)
     protected Game game;
 
+     /** Persisted type (default 0) */
+    @Column(name = "nGen", nullable = false)
+    protected int nGen=0;
+
     /** Transient list tracking generations this cell belongs to. */
     @Transient
     protected List<Generation> generations = new ArrayList<>();
@@ -108,6 +112,18 @@ public class Cell implements Evolvable, Interactable {
         this.game = g;
     }
 
+    private Boolean specialAlive(Boolean willAlive,int aliveNeighbors){
+        if(type==CellType.HIGHLANDER&&nGen<3&&!willAlive){
+            willAlive=true;
+            nGen++;
+        }else if(type==CellType.LONER && aliveNeighbors>0&&aliveNeighbors <= 3){
+            willAlive=true;
+        }else if(type==CellType.SOCIAL && aliveNeighbors>=3&&aliveNeighbors <= 8){
+            willAlive=true;
+        }
+        return willAlive;
+    }
+
     /**
      * Applies the classic Conway’s Game of Life rules to calculate the cell’s next
      * alive/dead state.
@@ -138,8 +154,20 @@ public class Cell implements Evolvable, Interactable {
         else if (!this.isAlive && aliveNeighbors == 3) {
             willLive = true;
         }
+        willLive=specialAlive(willLive,aliveNeighbors);
         // Otherwise (2 or 3 neighbors on a live cell) nothing changes and willLive
         // remains true
+
+        if(this.isAlive&&!willLive){
+            lifepoints--;
+        }else if(this.isAlive&&willLive){
+            lifepoints++;
+        }else if(!this.isAlive&&willLive){
+            lifepoints=0;
+        }
+        if(lifepoints<0){
+            willLive=false;
+        }
 
         return willLive;
     }
