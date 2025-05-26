@@ -75,4 +75,14 @@ public class Coord {
     public int hashCode() {
         return 31 * x + y;
     }
+
+    public int compareTo(Coord coordinates) {
+        if (this.hashCode() == coordinates.hashCode()) {
+            return 0;
+        } else if (this.hashCode() > coordinates.hashCode()) {
+            return 1;
+        } else {
+            return -1;
+        }
+    }
 }

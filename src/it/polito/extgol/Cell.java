@@ -156,7 +156,7 @@ public class Cell implements Evolvable, Interactable {
         willLive=specialAlive(willLive,aliveNeighbors);
         // Otherwise (2 or 3 neighbors on a live cell) nothing changes and willLive
         // remains true
-        if(this.isAlive&&!willLive&&lifepoints>0){
+        if(this.isAlive&&!willLive){
             lifepoints--;
         }else if(this.isAlive&&willLive){
             lifepoints++;
@@ -349,7 +349,16 @@ public class Cell implements Evolvable, Interactable {
      * @param t the CellType to set (e.g., BASIC, HIGHLANDER, LONER, SOCIAL)
      */
     public void setType(CellType t) {
-        this.type=t;
+        type = t;
+    }
+
+    /**
+     * Retrieves the current cell type.
+     *
+     * @return the CellType of this cell (e.g., BASIC, HIGHLANDER, LONER, SOCIAL)
+     */
+    public CellType getType() {
+        return type;
     }
 
     /**
@@ -358,7 +367,7 @@ public class Cell implements Evolvable, Interactable {
      * @param mood the CellMood to assign (NAIVE, HEALER, or VAMPIRE)
      */
     public void setMood(CellMood mood) {
-       this.mood=mood;
+        this.mood = mood;
     }
 
     /**
