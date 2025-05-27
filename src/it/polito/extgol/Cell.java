@@ -77,8 +77,11 @@ public class Cell implements Evolvable, Interactable {
     /** Transient list tracking generations this cell belongs to. */
     @Transient
     protected List<Generation> generations = new ArrayList<>();
+
+    /** Transient Boolean that allow vampire transiction. */
     @Transient
-    protected Boolean flag_interact =false;
+    protected Boolean bite = false;
+    
     /** Back-reference: Tile owns the foreign key mapping. */
     @OneToOne(mappedBy = "cell", fetch = FetchType.LAZY)
     protected Tile tile;
@@ -316,9 +319,6 @@ public class Cell implements Evolvable, Interactable {
      */
     @Override
     public void interact(Cell otherCell) {
-        if(otherCell.flag_interact){
-            return;
-        }
         if(this.getMood()==CellMood.HEALER){ //this healer
             if((otherCell.getMood()==CellMood.NAIVE)){
                 otherCell.setLifePoints(otherCell.getLifePoints()+1);
@@ -334,7 +334,7 @@ public class Cell implements Evolvable, Interactable {
                 otherCell.setLifePoints(otherCell.getLifePoints()-1);
                 this.setLifePoints(this.getLifePoints()+1);
                 if(otherCell.getMood()==CellMood.NAIVE){
-                    otherCell.setMood(this.mood);
+                    otherCell.setBite(true);
                 }
 
             }
@@ -343,15 +343,22 @@ public class Cell implements Evolvable, Interactable {
             if(otherCell.getMood()==CellMood.VAMPIRE&&this.lifepoints>=0){
                 this.lifepoints--;
                 otherCell.setLifePoints(otherCell.getLifePoints()+1);
-                this.setMood(otherCell.getMood());
+                this.setBite(true);
                 
             }else if(otherCell.getMood()==CellMood.HEALER){
                 this.setLifePoints(this.getLifePoints()+1);
                 }
         }
-        otherCell.flag_interact=true;
     }
-
+    public void setBite(boolean bite){
+        this.bite=bite;
+    }
+    public void transiction(){
+        if(bite){
+            this.mood=CellMood.VAMPIRE;
+            bite=false;
+        }
+    }
     /**
      * Assigns a specific cell type to this cell, influencing its behavior.
      *
