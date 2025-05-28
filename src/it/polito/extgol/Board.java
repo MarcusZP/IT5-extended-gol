@@ -399,9 +399,10 @@ public class Board {
         if (gen == null) 
             return null;
 
-        return gen.getCellEnergyStates().values().stream()
-                .mapToInt(Integer::intValue)
-                .summaryStatistics();
+        return gen.getCellEnergyStates().keySet().stream()
+                .filter(Cell::isAlive) 
+                .mapToInt(cell -> gen.getCellEnergyStates().get(cell)) 
+                .summaryStatistics(); 
     }
 
     /**

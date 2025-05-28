@@ -214,8 +214,8 @@ public class Generation {
             if (cell == null) {
                 throw new IllegalStateException("Each tile should hold a cell!");
             }
-            if (cell.isAlive())
-                cellEnergyStates.put(cell, cell.getLifePoints());
+            //if (cell.isAlive())
+            cellEnergyStates.put(cell, cell.getLifePoints());
             cellAlivenessStates.put(cell, cell.isAlive());
         }
         return Map.copyOf(cellAlivenessStates);
