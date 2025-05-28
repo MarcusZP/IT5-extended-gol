@@ -58,7 +58,7 @@ public class Cell implements Evolvable, Interactable {
 
     /** Persisted type (non specificato -> default NATIVE) */
     @Column(name = "mood", nullable = false)
-    protected CellMood mood=CellMood.NAIVE ;
+    protected CellMood mood/*=CellMood.NAIVE*/ ;
 
     /** Reference to the parent board (read-only). */
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
@@ -78,6 +78,10 @@ public class Cell implements Evolvable, Interactable {
     @Transient
     protected List<Generation> generations = new ArrayList<>();
 
+    /** Transient Boolean that allow vampire transiction. */
+    @Transient
+    protected Boolean bite = false;
+    
     /** Back-reference: Tile owns the foreign key mapping. */
     @OneToOne(mappedBy = "cell", fetch = FetchType.LAZY)
     protected Tile tile;
@@ -329,7 +333,9 @@ public class Cell implements Evolvable, Interactable {
                 &&otherCell.getLifePoints()>=0){
                 otherCell.setLifePoints(otherCell.getLifePoints()-1);
                 this.setLifePoints(this.getLifePoints()+1);
-                otherCell.setMood(this.mood);
+                if(otherCell.getMood()==CellMood.NAIVE){
+                    otherCell.setBite(true);
+                }
 
             }
 
@@ -337,14 +343,22 @@ public class Cell implements Evolvable, Interactable {
             if(otherCell.getMood()==CellMood.VAMPIRE&&this.lifepoints>=0){
                 this.lifepoints--;
                 otherCell.setLifePoints(otherCell.getLifePoints()+1);
-                this.setMood(otherCell.getMood());
+                this.setBite(true);
                 
             }else if(otherCell.getMood()==CellMood.HEALER){
                 this.setLifePoints(this.getLifePoints()+1);
                 }
         }
     }
-
+    public void setBite(boolean bite){
+        this.bite=bite;
+    }
+    public void transiction(){
+        if(bite){
+            this.mood=CellMood.VAMPIRE;
+            bite=false;
+        }
+    }
     /**
      * Assigns a specific cell type to this cell, influencing its behavior.
      *

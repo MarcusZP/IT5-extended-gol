@@ -1,7 +1,10 @@
 package it.polito.extgol;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityTransaction;
@@ -33,8 +36,12 @@ public class ExtendedGameOfLife {
      */
     public Generation evolve(Generation current) {
         Objects.requireNonNull(current, "Current generation cannot be null");
+        
         Board board = current.getBoard();
         Game game = current.getGame();
+        ArrayList<Link> link=new ArrayList<>();
+        ArrayList<Link> nextVampliti=new ArrayList<>();  
+        Link l;
         
         // Ensure current generation is properly initialized
         if (board == null || game == null) {
@@ -49,12 +56,15 @@ public class ExtendedGameOfLife {
                 //System.out.println("Interacting tile at " + tile.getCoordinates().getX() +" : "+ tile.getCoordinates().getY()  + " with modifier " + tile.getLifePointModifier());
                 //System.out.println("Before: " + cell.getLifePoints());
                 tile.interact(cell);
-                //System.out.println("After: " + cell.getLifePoints());
-            }
+                for(Tile t : tile.getCell().getNeighbors()){
+                    l=new Link(cell, t.getCell());
+                    if(!link.contains(l)&&cell.isAlive()&&t.getCell().isAlive()){
+                        link.add(l);
+                        l.getC()[0].interact(l.getC()[1]);
+                    }
+                }  
+            }   
         }
-
-        
-
         // Step 1: Compute next state for each cell based only on current generation state
         Map<Cell, Boolean> nextStates = new HashMap<>();
         for (Tile tile : board.getTiles()) {
@@ -62,12 +72,9 @@ public class ExtendedGameOfLife {
             if (c == null) {
                 throw new IllegalStateException("Missing cell on tile " + tile);
             }
-
-            
-            
             int aliveNeighbors = c.countAliveNeighbors();
             boolean nextState = c.evolve(aliveNeighbors);
-
+            c.transiction();
 
             /* Step 1.1: Update lifePoints based on transition rules
             if (c.isAlive() && !nextState) {
