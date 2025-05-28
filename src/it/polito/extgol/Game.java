@@ -6,18 +6,22 @@ import java.util.List;
 import java.util.Map;
 
 import jakarta.persistence.CascadeType;
+import jakarta.persistence.CollectionTable;
 import jakarta.persistence.Column;
+import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
+import jakarta.persistence.MapKeyColumn;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.OrderColumn;
 import jakarta.persistence.Table;
-import jakarta.persistence.Transient;
 
 /**
  * Entity representing a Game of Life simulation instance.
@@ -37,7 +41,8 @@ public class Game {
     /**
      * Human-readable name for this game instance.
      */
-     @Column(nullable = false, unique = true)
+    // rimosso unique = true poiché entra in conflitto con altre entità
+     @Column(nullable = false)
     private String name;
 
     /**
@@ -70,8 +75,16 @@ public class Game {
     @OrderColumn(name = "generation_index")
     private List<Generation> generations = new ArrayList<>();
 
-    @Transient
+    @ElementCollection(fetch = FetchType.EAGER)
+    @CollectionTable(
+        name = "event_map",
+        joinColumns = @JoinColumn(name = "game_id")
+    )
+    @MapKeyColumn(name = "event_key")
+    @Column(name = "event_value")
+    @Enumerated(EnumType.STRING)
     private Map<Integer, EventType> eventMapInternal = new HashMap<>();
+        
 
     /**
      * Default constructor for JPA.
@@ -324,6 +337,8 @@ public class Game {
      */
     public static Map<Integer, EventType> loadEvents(Game game) {
         // TODO: implement repository loading
-        return null; 
+        GameRepository repo = new GameRepository();
+
+        return repo.load(game.getId()).getEventMapInternal();
     }
 }

@@ -17,6 +17,7 @@ import jakarta.persistence.EntityTransaction;
  */
 public class ExtendedGameOfLife {
 
+    GameRepository gameRepo = new GameRepository();
 
     /**
      * Computes and returns the next generation based on the current one.
@@ -50,8 +51,6 @@ public class ExtendedGameOfLife {
         for (Tile tile : board.getTiles()) {
             Cell cell = tile.getCell();
             if (cell != null) {
-                //System.out.println("Interacting tile at " + tile.getCoordinates().getX() +" : "+ tile.getCoordinates().getY()  + " with modifier " + tile.getLifePointModifier());
-                //System.out.println("Before: " + cell.getLifePoints());
                 tile.interact(cell);
                 for(Tile t : tile.getCell().getNeighbors()){
                     l=new Link(cell, t.getCell());
@@ -149,12 +148,18 @@ public class ExtendedGameOfLife {
                 }
                 //add Generation (step) - EventType to eventMapInternal of the game
                 game.getEventMapInternal().put(i, eventMap.get(i));
+
             }
 
             Generation next = evolve(current);
             current = next;
             game.addGeneration(next);
         }
+
+        // Aggiorna in cascata (Board, Tiles, Cells)
+        gameRepo.update(game);
+        
+
         return game;
     }
 
