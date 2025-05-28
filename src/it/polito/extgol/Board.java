@@ -233,11 +233,25 @@ public class Board {
         Set<Coord> alive = generation.getAliveCells().stream()
             .map(Cell::getCoordinates)
             .collect(Collectors.toSet());
-    
+
+        String cellType; 
+
         StringBuilder sb = new StringBuilder();
         for (int y = 0; y < height; y++) {
             for (int x = 0; x < width; x++) {
-                sb.append(alive.contains(new Coord(x, y)) ? 'C' : '0');
+                Coord cordinate = new Coord(x,y);
+                cellType = "C";
+
+                if (this.getTile(cordinate).getCell().getType() == CellType.HIGHLANDER)
+                    cellType = "H";
+
+                if (this.getTile(cordinate).getCell().getType() == CellType.LONER)
+                    cellType = "L";
+
+                if (this.getTile(cordinate).getCell().getType() == CellType.SOCIAL)
+                    cellType = "S";
+
+                sb.append(alive.contains(cordinate) ? cellType : '0');
             }
             // use height here so you don't append a newline after the last row
             if (y < height - 1) {
@@ -385,9 +399,10 @@ public class Board {
         if (gen == null) 
             return null;
 
-        return gen.getCellEnergyStates().values().stream()
-                .mapToInt(Integer::intValue)
-                .summaryStatistics();
+        return gen.getCellEnergyStates().keySet().stream()
+                .filter(Cell::isAlive) 
+                .mapToInt(cell -> gen.getCellEnergyStates().get(cell)) 
+                .summaryStatistics(); 
     }
 
     /**

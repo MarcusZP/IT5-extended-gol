@@ -214,8 +214,8 @@ public class Generation {
             if (cell == null) {
                 throw new IllegalStateException("Each tile should hold a cell!");
             }
-            if (cell.isAlive())
-                cellEnergyStates.put(cell, cell.getLifePoints());
+            //if (cell.isAlive())
+            cellEnergyStates.put(cell, cell.getLifePoints());
             cellAlivenessStates.put(cell, cell.isAlive());
         }
         return Map.copyOf(cellAlivenessStates);
@@ -348,14 +348,7 @@ public class Generation {
      * @return a Map from Cell to its Integer lifePoints value
      */
     public Map<Cell, Integer> getEnergyStates() {
-        Map<Cell, Integer> energyMap = new HashMap<>();
-        for (Tile tile : board.getTiles()) {
-            Cell cell = tile.getCell();
-            if (cell != null) {
-                energyMap.put(cell, cell.getLifePoints());
-            }
-        }
-            return energyMap;
+        return getCellEnergyStates(); // per non cambiare il metodo anche alle altri classi
     }
 
     /**
