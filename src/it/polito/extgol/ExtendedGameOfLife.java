@@ -17,7 +17,7 @@ import jakarta.persistence.EntityTransaction;
  */
 public class ExtendedGameOfLife {
 
-    GameRepository repo = new GameRepository();
+    GameRepository gameRepo = new GameRepository();
 
     /**
      * Computes and returns the next generation based on the current one.
@@ -156,7 +156,10 @@ public class ExtendedGameOfLife {
             game.addGeneration(next);
         }
 
-        repo.update(game);
+        // Aggiorna in cascata (Board, Tiles, Cells)
+        gameRepo.update(game);
+        
+
         return game;
     }
 
