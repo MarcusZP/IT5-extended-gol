@@ -348,14 +348,7 @@ public class Generation {
      * @return a Map from Cell to its Integer lifePoints value
      */
     public Map<Cell, Integer> getEnergyStates() {
-        Map<Cell, Integer> energyMap = new HashMap<>();
-        for (Tile tile : board.getTiles()) {
-            Cell cell = tile.getCell();
-            if (cell != null) {
-                energyMap.put(cell, cell.getLifePoints());
-            }
-        }
-            return energyMap;
+        return getCellEnergyStates(); // per non cambiare il metodo anche alle altri classi
     }
 
     /**
