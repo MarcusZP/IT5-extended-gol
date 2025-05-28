@@ -1,10 +1,8 @@
 package it.polito.extgol;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.Map;
 import java.util.Objects;
-import java.util.Set;
 
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityTransaction;
@@ -39,8 +37,7 @@ public class ExtendedGameOfLife {
         
         Board board = current.getBoard();
         Game game = current.getGame();
-        ArrayList<Link> link=new ArrayList<>();
-        ArrayList<Link> nextVampliti=new ArrayList<>();  
+        ArrayList<Link> link=new ArrayList<>(); 
         Link l;
         
         // Ensure current generation is properly initialized
@@ -75,19 +72,6 @@ public class ExtendedGameOfLife {
             int aliveNeighbors = c.countAliveNeighbors();
             boolean nextState = c.evolve(aliveNeighbors);
             c.transiction();
-
-            /* Step 1.1: Update lifePoints based on transition rules
-            if (c.isAlive() && !nextState) {
-                // Cell dies → -1
-                c.setLifePoints(c.getLifePoints() - 1);
-            } else if (c.isAlive() && nextState) {
-                // Cell survives → +1
-                c.setLifePoints(c.getLifePoints() + 1);
-            } else if (!c.isAlive() && nextState) {
-                // Cell is reborn → reset to 0
-                c.setLifePoints(0);
-            }*/
-
         
             nextStates.put(c, nextState);
         } 
