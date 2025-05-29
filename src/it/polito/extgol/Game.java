@@ -54,7 +54,7 @@ public class Game {
     @OneToOne(
         cascade = CascadeType.ALL,
         orphanRemoval = true,
-        fetch = FetchType.LAZY,
+        fetch = FetchType.EAGER,
         optional = false
         )
     @JoinColumn(name = "board_id", nullable = false, unique = true)
@@ -70,7 +70,7 @@ public class Game {
       mappedBy       = "game",
       cascade        = CascadeType.ALL,
       orphanRemoval  = true,
-      fetch          = FetchType.LAZY
+      fetch          = FetchType.EAGER
     )
     @OrderColumn(name = "generation_index")
     private List<Generation> generations = new ArrayList<>();
@@ -339,6 +339,6 @@ public class Game {
         // TODO: implement repository loading
         GameRepository repo = new GameRepository();
 
-        return repo.load(game.getId()).getEventMapInternal();
+        return Map.copyOf(repo.load(game.getId()).getEventMapInternal());
     }
 }

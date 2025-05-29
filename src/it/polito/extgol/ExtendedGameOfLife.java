@@ -143,8 +143,11 @@ public class ExtendedGameOfLife {
             if(eventMap.containsKey(i)){
                 for(Tile tile : game.getBoard().getTiles()){
 
-                    //apply EventType for each cell
-                    game.unrollEvent(eventMap.get(i), tile.getCell());
+                    if(tile.getCell().isAlive()){
+                        //apply EventType for each cell alive
+                        game.unrollEvent(eventMap.get(i), tile.getCell());
+                    }
+
                 }
                 //add Generation (step) - EventType to eventMapInternal of the game
                 game.getEventMapInternal().put(i, eventMap.get(i));
