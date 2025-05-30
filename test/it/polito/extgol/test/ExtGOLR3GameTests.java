@@ -16,9 +16,8 @@ import it.polito.extgol.ExtendedGameOfLife;
 import it.polito.extgol.Game;
 import it.polito.extgol.Generation;
 import it.polito.extgol.JPAUtil;
+
 import static it.polito.extgol.test.TestBranchUtils.assumeBranch;
-import jakarta.persistence.EntityManager;
-import jakarta.persistence.EntityTransaction;
 
 public class ExtGOLR3GameTests {
     private ExtendedGameOfLife facade;
@@ -38,25 +37,10 @@ public class ExtGOLR3GameTests {
      */
     @Before
     public void setUp() {
-        clearDatabase();
+        TestDatabaseUtil.clearDatabase();
         facade = new ExtendedGameOfLife();
         game  = Game.createExtended("TestGame", 6, 6);
         board = game.getBoard();
-    }
-
-    private void clearDatabase() {
-        EntityManager em = JPAUtil.getEntityManager();
-        EntityTransaction tx = em.getTransaction();
-        tx.begin();
-        for (String table : List.of("generation_state", "generation", "board", "game", "tile")) {
-            try {
-                em.createNativeQuery("DELETE FROM " + table).executeUpdate();
-            } catch (Exception e) {
-                System.out.println(table +" does not exist!");
-            }
-        }
-        tx.commit();
-        em.close();
     }
 
     // R3 Game Extended Behaviors
@@ -113,4 +97,3 @@ public class ExtGOLR3GameTests {
         assertEquals("FAMINE should subtract 1 lifePoint, and death another one", 3, lp);
     }
 }
-
