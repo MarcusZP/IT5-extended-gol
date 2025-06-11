@@ -73,7 +73,7 @@ public class Coord {
      */
     @Override
     public int hashCode() {
-        return 31 * x + y;
+        return 31 * (x + y);
     }
 
     public int compareTo(Coord coordinates) {

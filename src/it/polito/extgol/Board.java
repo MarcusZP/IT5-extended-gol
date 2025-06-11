@@ -315,7 +315,7 @@ public class Board {
                                    return cmp;
                                }
                                // In case of a tie, prefer the cell with the smallest coordinates
-                               return c1.getCoordinates().compareTo(c2.getCoordinates());
+                               return c2.getCoordinates().compareTo(c1.getCoordinates());
                            })
                            .orElse(null);
     }
